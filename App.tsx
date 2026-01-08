@@ -26,55 +26,57 @@ const App: React.FC = () => {
 
   if (view === 'intro') {
     return (
-      <div className="fixed inset-0 bg-[#000] flex flex-col items-center overflow-y-auto scrollbar-hide">
-        {/* Compact Hero Image for Mobile */}
-        <div className="relative w-full h-[35vh] min-h-[280px] overflow-hidden">
+      <div className="fixed inset-0 bg-[#000] flex flex-col items-center justify-center overflow-y-auto scrollbar-hide">
+        {/* Full Height Centered Hero Photo */}
+        <div className="absolute inset-0 z-0">
           <img 
             src={EXPERT_DATA.mainHeroImg} 
-            className="w-full h-full object-cover grayscale-[20%] brightness-75" 
+            className="w-full h-full object-cover grayscale-[10%] brightness-[0.4] lg:brightness-[0.6] transition-all duration-1000" 
             alt={EXPERT_DATA.name} 
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
-          
-          <div className="absolute bottom-4 left-0 w-full text-center px-4">
-            <h1 className="text-3xl font-bold text-white tracking-tight italic serif">Dra. {EXPERT_DATA.name}</h1>
-            <p className="text-[#c5a059] uppercase tracking-[0.4em] text-[9px] mt-1 font-black">Harmonização Facial de Elite</p>
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black"></div>
         </div>
         
-        {/* Compact Content Container */}
-        <div className="w-full max-w-sm px-4 pb-8 -mt-8 relative z-10 animate-in slide-in-from-bottom-6 duration-700">
-          <div className="bg-black/70 backdrop-blur-2xl p-6 rounded-[2rem] border border-white/10 shadow-2xl flex flex-col gap-3">
-            <p className="text-gray-300 text-xs italic font-light leading-relaxed text-center mb-2 px-2">
-              "Minha missão é revelar a sua melhor versão com naturalidade e elegância."
+        {/* Centralized Content Overlay */}
+        <div className="relative z-10 w-full max-w-2xl px-6 py-12 flex flex-col items-center text-center animate-in fade-in zoom-in-95 duration-1000">
+          <div className="mb-10 lg:mb-14">
+            <span className="text-[#c5a059] uppercase tracking-[0.5em] text-[10px] lg:text-xs font-black mb-4 block animate-pulse">Especialista Elite</span>
+            <h1 className="text-5xl lg:text-8xl font-bold text-white tracking-tight italic serif leading-none">
+              Dra. {EXPERT_DATA.name}
+            </h1>
+            <div className="h-px w-24 bg-[#c5a059]/50 mx-auto mt-6"></div>
+          </div>
+
+          <div className="bg-black/40 backdrop-blur-md p-8 lg:p-12 rounded-[2.5rem] border border-white/10 shadow-2xl flex flex-col gap-5 w-full max-w-md">
+            <p className="text-gray-200 text-sm lg:text-lg italic font-light leading-relaxed mb-4">
+              "A arte da harmonização facial focada na sua <span className="text-[#c5a059] font-medium">essência e naturalidade</span>."
             </p>
 
             <button 
               onClick={handleStartQuiz}
-              className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-[#c5a059] to-[#e0c58e] text-black font-black text-base shadow-[0_8px_20px_rgba(197,160,89,0.3)] active:scale-[0.98] transition-transform flex items-center justify-between group"
+              className="w-full py-5 px-8 rounded-2xl bg-gradient-to-r from-[#c5a059] to-[#e0c58e] text-black font-black text-lg shadow-[0_15px_40px_rgba(197,160,89,0.4)] active:scale-[0.98] transition-all flex items-center justify-center gap-4 group"
             >
-              <span className="tracking-tight uppercase">Iniciar Avaliação</span>
-              <span className="text-lg group-hover:translate-x-1 transition-transform">✨</span>
+              <span className="tracking-tight uppercase">Iniciar Minha Avaliação</span>
+              <span className="text-xl group-hover:translate-x-1 transition-transform">✨</span>
             </button>
             
             <button 
               onClick={handleGoToSite}
-              className="w-full py-4 px-6 rounded-xl border border-[#c5a059]/40 text-[#c5a059] font-bold text-base backdrop-blur-sm active:bg-[#c5a059]/10 transition-colors uppercase"
+              className="w-full py-5 px-8 rounded-2xl border border-white/20 text-white font-bold text-base backdrop-blur-sm hover:bg-white/10 active:scale-[0.98] transition-all uppercase tracking-widest"
             >
               Acessar Site Direto
             </button>
 
             <button 
               onClick={handleWhatsappDirect}
-              className="w-full py-3 px-6 rounded-xl bg-white/5 border border-white/5 text-white/90 font-bold text-sm flex items-center justify-center gap-2 active:bg-white/10 transition-colors uppercase"
+              className="w-full py-4 px-8 rounded-2xl bg-transparent border-b border-transparent hover:border-[#c5a059]/40 text-gray-400 font-bold text-[10px] lg:text-xs flex items-center justify-center gap-2 transition-all uppercase tracking-[0.3em]"
             >
               Chamar no WhatsApp
             </button>
           </div>
 
-          <div className="mt-6 flex flex-col items-center gap-1 opacity-60">
-            <p className="text-[8px] text-gray-500 font-bold uppercase tracking-[0.5em] text-center">Exclusividade • Sofisticação • Arte</p>
-            <div className="h-[1px] w-12 bg-[#c5a059]/30"></div>
+          <div className="mt-12 flex flex-col items-center gap-3 opacity-40">
+            <p className="text-[9px] lg:text-[11px] text-white font-bold uppercase tracking-[0.6em] text-center">Luxo • Precisão • Exclusividade</p>
           </div>
         </div>
       </div>
