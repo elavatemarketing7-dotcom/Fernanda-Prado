@@ -14,7 +14,7 @@
             color: #ffffff;
         }
         h1, h2, h3, .serif {
-            font-family: 'Cormorant+Garamond', serif;
+            font-family: 'Cormorant Garamond', serif;
         }
         .signature {
             font-family: 'Great Vibes', cursive;
@@ -59,6 +59,13 @@
             background: #c5a059;
             border-radius: 10px;
         }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 <script type="importmap">
 {
@@ -72,5 +79,6 @@
 </head>
 <body>
     <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
 </body>
 </html>
